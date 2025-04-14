@@ -24,7 +24,7 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=docker
       - FRONTEND_URL=http://frontend:3000
-      - GEMINI_API_KEY=AIzaSyDxsu7-bI1AQ2iCIWI9B4L6_GN3WnIeGx0"
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
     networks:
       - student-hub-network
       
