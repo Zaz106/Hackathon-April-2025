@@ -10,11 +10,22 @@ export async function POST(request) {
     const userMessage = body.message;
     
     // --- SECURITY WARNING --- 
-    // NEVER hardcode API keys directly in the source code.
-    // This key should be stored securely in environment variables (e.g., process.env.GEMINI_API_KEY)
-    // and accessed here. Leaving it hardcoded is a major security risk.
+    // The API key is now read from environment variables. Ensure GEMINI_API_KEY is set in your deployment environment.
+    // NEVER commit API keys directly into source code.
     // ------------------------
-    const GEMINI_API_KEY = 'AIzaSyDxsu7-bI1AQ2iCIWI9B4L6_GN3WnIeGx0'; // FIXME: Move to environment variable!
+    const GEMINI_API_KEY = process.env.GEMINI_API_KEY; // Read from environment variable
+    
+    if (!GEMINI_API_KEY) {
+      console.error('Error: GEMINI_API_KEY environment variable is not set.');
+      return new Response(JSON.stringify({ 
+        error: 'Server configuration error: Missing API key.',
+        response: "I'm sorry, the chat service is not configured correctly. Please contact the administrator."
+      }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
     const MODEL = 'gemini-1.5-flash'; // Using a model with free tier quota
     const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`;
 
