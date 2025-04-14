@@ -1,0 +1,480 @@
+/* Resources Page Styles */
+.moduleResourcesSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Filter styles */
+.filterContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.filterWrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.filterWrapper:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.filterIcon {
+  color: #6b7280;
+  margin-right: 0.5rem;
+}
+
+.filterSelect {
+  appearance: none;
+  background-color: transparent;
+  border: none;
+  color: #4b5563;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding-right: 1rem;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right -0.25rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+}
+
+.filterSelect:focus {
+  outline: none;
+}
+
+.modulesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.moduleCard {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.moduleCard:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.moduleCardHeader {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  background-color: #f9fafb;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.moduleCodeBadge {
+  background-color: #e5e7eb;
+  color: #4b5563;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  margin-right: 0.75rem;
+}
+
+.moduleTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  flex-grow: 1;
+  margin: 0;
+}
+
+.moduleExpandIcon {
+  transition: transform 0.2s ease;
+}
+
+.rotate180 {
+  transform: rotate(180deg);
+}
+
+.moduleCardContent {
+  padding: 1rem;
+}
+
+.moduleInstructor,
+.moduleSemester {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.moduleInstructor svg,
+.moduleSemester svg {
+  margin-right: 0.5rem;
+  color: #9ca3af;
+}
+
+.moduleDescription {
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.moduleDetails {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.moduleDetails h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.dateRange {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.moduleSyllabus p {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+.moduleResourcesList {
+  margin-top: 0.5rem;
+}
+
+.moduleResourcesList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.moduleResourcesList li {
+  margin-bottom: 0.5rem;
+}
+
+.resourceLink {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background-color: #f9fafb;
+  font-size: 0.875rem;
+  color: #4b5563;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.resourceLink:hover {
+  background-color: #f3f4f6;
+}
+
+.resourceLink svg:first-child {
+  margin-right: 0.5rem;
+  color: #9ca3af;
+}
+
+.resourceLink svg:last-child {
+  margin-left: auto;
+  color: #9ca3af;
+}
+
+/* Expanded state for module cards */
+.expanded .moduleCardContent {
+  max-height: none;
+  opacity: 1;
+}
+
+/* Timetable styles */
+.timetableSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.weeklyTimetable {
+  margin-top: 1.5rem;
+}
+
+.daysSelector {
+  display: flex;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dayButton {
+  padding: 0.75rem 1.25rem;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.875rem;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 0.5rem;
+}
+
+.dayButton:hover {
+  color: #4b5563;
+}
+
+.dayButton.active {
+  color: #e53e3e; /* Bright red text */
+  font-weight: 600;
+  border-bottom-color: #e53e3e; /* Bright red border */
+}
+
+.timetableCalendar {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.timetableContainer {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.timetableGrid {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) inset;
+}
+
+.dayCell {
+  background-color: #f3f4f6;
+  padding: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+.timeCell {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #e5e7eb;
+  min-height: 70px;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.sessionBlock {
+  background-color: #fff5f5; /* Very light red background */
+  border-left: 4px solid #e53e3e; /* Bright red border */
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin: 0.25rem 0;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.sessionBlock:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(229, 62, 62, 0.15); /* Red shadow on hover */
+}
+
+.sessionTitle {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #1f2937;
+}
+
+.sessionInfo {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  color: #6b7280;
+  gap: 0.25rem;
+}
+
+/* Results section styles */
+.resultsSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Updated stats layout to a single row of 4 cards with drop shadows */
+.resultsOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Updated stat cards to use a row layout with drop shadows */
+.statCards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  flex: 1;
+  min-width: 220px;
+  background-color: white;
+  border-radius: 10px;
+  padding: 1.75rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.statCard h3 {
+  font-size: 1.125rem;
+  color: #4b5563;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* Chart styling */
+.chartRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 2rem;
+}
+
+.chartCard {
+  background-color: white;
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6;
+}
+
+.chartTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.75rem;
+  text-align: center;
+  color: #1f2937;
+}
+
+.chartContainer {
+  height: 280px;
+  margin-bottom: 1.5rem;
+}
+
+.assignmentScoresChart canvas,
+.assignmentWeightsChart canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Legend styles */
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.legendColor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Red color palette for charts */
+.redPalette1 {
+  background-color: #ef4444; /* Bright red */
+}
+
+.redPalette2 {
+  background-color: #f87171; /* Lighter red */
+}
+
+.redPalette3 {
+  background-color: #fca5a5; /* Soft red */
+}
+
+.redPalette4 {
+  background-color: #fecaca; /* Very light red */
+}
+
+/* Section title styling */
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modulesGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .statCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .chartRow {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .filterContainer {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+} 
