@@ -16,23 +16,36 @@ import java.util.Map;
 @CrossOrigin(origins = "*")
 public class ChatController {
 
-    @Value("${gemini.api.key}")
+    @Value("${gemini.api.key:}")
     private String geminiApiKey;
 
-    private final String GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro-preview-03-25:generateContent?key=";
+    private static final String GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro-preview-03-25:generateContent?key=";
 
     @PostMapping
     public ResponseEntity<Map<String, Object>> chat(@RequestBody Map<String, String> request) {
         try {
             String userMessage = request.get("message");
-            
+            if (userMessage == null || userMessage.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "error", "Missing message payload",
+                        "response", "Please send a valid message."
+                ));
+            }
+
+            if (geminiApiKey == null || geminiApiKey.isBlank()) {
+                return ResponseEntity.internalServerError().body(Map.of(
+                        "error", "Gemini API key is not configured",
+                        "response", "AI chat is unavailable because the API key is not configured."
+                ));
+            }
+
             // Construct the JSON payload required by the Gemini API, including the user's message
             // and the system instruction defining the chatbot's persona and behavior.
             Map<String, Object> requestBody = new HashMap<>();
             Map<String, Object> contents = new HashMap<>();
-            Map<String, Object> part = new HashMap<>();
-            part.put("text", userMessage);
-            contents.put("parts", new Object[]{part});
+            Map<String, Object> userPart = new HashMap<>();
+            userPart.put("text", userMessage);
+            contents.put("parts", new Object[]{userPart});
             contents.put("role", "user");
             
             Map<String, Object> systemInstructionMap = new HashMap<>();
@@ -62,21 +75,31 @@ public class ChatController {
             Map<String, Object> responseBody = new HashMap<>();
             
             if (response.getBody() != null && response.getBody().containsKey("candidates")) {
-                Object[] candidates = (Object[]) response.getBody().get("candidates");
-                if (candidates.length > 0) {
-                    Map<String, Object> candidate = (Map<String, Object>) candidates[0];
-                    Map<String, Object> content = (Map<String, Object>) candidate.get("content");
-                    Object[] parts = (Object[]) content.get("parts");
-                    if (parts.length > 0) {
-                        Map<String, Object> textPart = (Map<String, Object>) parts[0];
-                        String responseText = (String) textPart.get("text");
-                        responseBody.put("response", responseText);
+                Object candidatesObj = response.getBody().get("candidates");
+                if (candidatesObj instanceof Iterable<?> candidates) {
+                    for (Object item : candidates) {
+                        if (item instanceof Map<?, ?> candidate) {
+                            Object contentObj = candidate.get("content");
+                            if (contentObj instanceof Map<?, ?> content) {
+                                Object partsObj = content.get("parts");
+                                if (partsObj instanceof Iterable<?> parts) {
+                                    for (Object part : parts) {
+                                        if (part instanceof Map<?, ?> textPart) {
+                                            Object text = textPart.get("text");
+                                            if (text instanceof String responseText) {
+                                                responseBody.put("response", responseText);
+                                                return ResponseEntity.ok(responseBody);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
-            } else {
-                responseBody.put("response", "I'm sorry, I couldn't process that request. Please try again.");
             }
-            
+
+            responseBody.put("response", "I'm sorry, I couldn't process that request. Please try again.");
             return ResponseEntity.ok(responseBody);
             
         } catch (Exception e) {

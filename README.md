@@ -1,170 +1,129 @@
-# Student Hub Application
+﻿# Student Hub Application
 
-A modern web application for students to access courses, assignments, and academic resources in one place. Built with Next.js (frontend) and Spring Boot (backend), containerized with Docker.
+A simplified student portal for IIE MSA with a Next.js frontend and a Spring Boot backend.
 
-## 📋 Table of Contents
+![Student Hub Screenshot](./image.png)
 
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-  - [Running with Docker Compose](#running-with-docker-compose)
-  - [Running the Frontend Separately](#running-the-frontend-separately)
-  - [Running the Backend Separately](#running-the-backend-separately)
-- [Project Structure](#project-structure)
-- [API Endpoints](#api-endpoints)
-- [AI Chatbot Setup](#ai-chatbot-setup)
+## 🚀 What changed
+
+- Removed Tailwind CSS from the Next.js frontend.
+- Replaced Tailwind utilities with plain global CSS.
+- Removed duplicate frontend-only chat proxy route.
+- Fixed build-time course rendering by loading course data on the client.
+- Cleaned backend Maven configuration and removed unused Lombok setup.
+- Updated Docker Compose to use the backend API URL directly.
 
 ## ✨ Features
 
-- **Modern Dashboard**: View your classes, assignments, and announcements
-- **Course Management**: Browse and manage enrolled courses
-- **Responsive Design**: Works on desktop, tablet, and mobile devices
-- **AI-Powered Campus Assistant**: Get answers about campus life using Google's Gemini 2.5 Pro model
+- Dashboard overview
+- Campus map
+- Course listing
+- Student resources page
+- AI chat endpoint via backend
 
-## 🛠️ Technology Stack
+## 🧩 Technology Stack
 
-- **Frontend**: Next.js, React, CSS Modules
-- **Backend**: Spring Boot, Java
-- **Containerization**: Docker, Docker Compose
-- **AI Integration**: Google Gemini 2.5 Pro API
+- Frontend: Next.js, React, plain CSS
+- Backend: Spring Boot, Java
+- Containerization: Docker, Docker Compose
+- AI Integration: Google Gemini API
 
-## 📝 Prerequisites
+## 📦 Prerequisites
 
-Before running the application, make sure you have the following installed:
+- Docker Desktop
+- Node.js 18+ for frontend development
+- Java 21+ for backend development
+- Maven for backend build
+- Gemini API key for chat functionality
 
-- [Docker](https://www.docker.com/products/docker-desktop) (for Docker Compose)
-- [Node.js](https://nodejs.org/) (v18 or later, for running the frontend separately)
-- [Java](https://www.oracle.com/java/technologies/javase-downloads.html) (JDK 18, for running the backend separately)
-- [Maven](https://maven.apache.org/download.cgi) (for building the backend separately)
-- [Google Gemini API Key](https://ai.google.dev/) (for AI chatbot functionality)
+## 🚀 Running the app
 
-## 🚀 Getting Started
+### Run full stack with Docker Compose
 
-### Running with Docker Compose
-
-The easiest way to run the full application (frontend + backend) is using Docker Compose:
-
-1. Clone this repository
-2. Navigate to the project root directory:
-   ```bash
-   cd "Hackathon Project"
-   ```
-3. Set the Gemini API key environment variable:
-   ```bash
-   export GEMINI_API_KEY=your_api_key_here
-   # On Windows: 
-   # set GEMINI_API_KEY=your_api_key_here
-   ```
-4. Build and start the containers:
+1. From the project root:
    ```bash
    docker-compose up --build
    ```
-5. Access the application:
-   - Frontend: [http://localhost:3000](http://localhost:3000)
-   - Backend API: [http://localhost:8080/api/health](http://localhost:8080/api/health)  
+2. Open the frontend at:
+   - http://localhost:3000
+3. Verify the backend health endpoint:
+   - http://localhost:8080/api/health
 
-To stop the application:
-```bash
-docker-compose down
-```
+### Run frontend locally
 
-### Running the Frontend Separately
-
-If you want to run the frontend separately for development:
-
-1. Navigate to the frontend directory:
+1. Go to the frontend folder:
    ```bash
-   cd "Hackathon Project/frontend"
+   cd frontend
    ```
 2. Install dependencies:
    ```bash
    npm install
    ```
-3. Start the development server:
+3. Start development server:
    ```bash
    npm run dev
    ```
-4. Access the frontend at [http://localhost:3000](http://localhost:3000)
 
-### Running the Backend Separately
+### Run backend locally
 
-To run the backend separately:
-
-1. Navigate to the backend directory:
+1. Go to the backend folder:
    ```bash
-   cd "Hackathon Project/Backend"
+   cd Backend
    ```
-2. Build the project with Maven:
+2. Build the backend:
    ```bash
-   mvn clean install
+   .\mvnw clean package -DskipTests
    ```
-3. Run the Spring Boot application:
+3. Run the backend:
    ```bash
-   mvn spring-boot:run
+   .\mvnw spring-boot:run
    ```
-4. The API will be available at [http://localhost:8080/api](http://localhost:8080/api)
 
-## 📁 Project Structure
+## 🌐 Environment variables
 
-```
-Student Hub/
-├── docker-compose.yml        # Docker Compose configuration
-├── frontend/                 # Next.js frontend application
-│   ├── Dockerfile            # Frontend Docker configuration
-│   ├── src/                  # Source code
-│   │   ├── app/              # Next.js app directory
-│   │   └── lib/              # Shared utilities and API client
-│   └── ...
-│
-└── Backend/                  # Spring Boot backend application
-    ├── Dockerfile            # Backend Docker configuration
-    ├── src/                  # Source code
-    │   ├── main/java         # Java source files
-    │   └── main/resources    # Configuration files
-    └── ...
+- `GEMINI_API_KEY` — required for the backend chat endpoint
+- `NEXT_PUBLIC_API_URL` — frontend backend base URL for Docker Compose
+
+Example Docker Compose environment:
+
+```yaml
+services:
+  frontend:
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8080
+
+  backend:
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
 ```
 
-## 📡 API Endpoints
+## 📁 Project structure
 
-The backend provides the following API endpoints:
+```
+Hackathon Project/
+├── Backend/              # Java Spring Boot backend
+│   ├── Dockerfile
+│   ├── pom.xml
+│   └── src/
+├── frontend/             # Next.js frontend
+│   ├── Dockerfile
+│   ├── package.json
+│   └── src/
+├── docker-compose.yml
+└── README.md
+```
 
-- `GET /api/health`: Health check endpoint
-- `GET /api/student/dashboard`: Get dashboard data (classes, assignments, announcements)
-- `GET /api/student/classes`: Get all classes
-- `GET /api/student/assignments`: Get all assignments
-- `GET /api/student/announcements`: Get all announcements
-- `POST /api/chat`: Send messages to the AI chatbot and get responses
+## 📡 Backend API
 
-## 🤖 AI Chatbot Setup
+- `GET /api/health`
+- `GET /api/student/dashboard`
+- `GET /api/student/classes`
+- `GET /api/student/assignments`
+- `GET /api/student/announcements`
+- `POST /api/chat`
 
-The application includes an AI-powered chatbot using Google's Gemini 2.5 Pro model. This chatbot is specifically designed to answer questions about campus life at IIE MSA.
+## 📝 Notes
 
-### Configuration
-
-1. Obtain a Gemini API key from [Google AI Studio](https://ai.google.dev/)
-2. Set the API key as an environment variable:
-   ```bash
-   export GEMINI_API_KEY=your_api_key_here
-   # On Windows: 
-   # set GEMINI_API_KEY=your_api_key_here
-   ```
-
-### Using the Chatbot
-
-1. Navigate to the Chat tab in the application
-2. Ask questions about campus life, courses, facilities, or any IIE MSA related information
-3. The AI will provide helpful responses based on the information it has about IIE MSA
-
-### Customization
-
-To customize the chatbot's knowledge or behavior, you can edit the system prompt in:
-`Backend/src/main/java/com/example/StudentHub/controller/ChatController.java`
-
-## 👥 Contributing
-
-Feel free to submit issues or pull requests if you have suggestions for improvements.
-
-## 📄 License
-
-This project is licensed under the MIT License.
+- The frontend no longer depends on Tailwind CSS.
+- The backend now builds cleanly with the current Maven configuration.
+- Chat integration requires a configured Gemini API key.

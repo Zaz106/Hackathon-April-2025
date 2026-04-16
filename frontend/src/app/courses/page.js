@@ -1,11 +1,23 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 import { fetchClasses } from "../../lib/api";
 import Link from "next/link";
 
-export default async function CoursesPage() {
-  // Fetch courses data from API
-  const courses = await fetchClasses();
-  
+export default function CoursesPage() {
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadCourses() {
+      const data = await fetchClasses();
+      setCourses(data);
+      setLoading(false);
+    }
+    loadCourses();
+  }, []);
+
   return (
     <div className={styles.container}>
       {/* Sidebar Navigation - this could be extracted into a shared component */}
@@ -98,7 +110,12 @@ export default async function CoursesPage() {
 
         {/* Courses Content */}
         <div className={styles.courseGrid}>
-          {courses.length > 0 ? (
+          {loading ? (
+            <div className={styles.emptyState}>
+              <h2>Loading courses…</h2>
+              <p>Please wait while we load your enrolled courses.</p>
+            </div>
+          ) : courses.length > 0 ? (
             courses.map((course) => (
               <div key={course.id} className={styles.courseCard}>
                 <div className={styles.courseHeader}>

@@ -58,7 +58,8 @@ export default function ChatPage() {
       setMessages(prevMessages => [...prevMessages, typingIndicator]);
       
       // Make API call to backend
-      const response = await fetch('/api/chat', {
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || '';
+      const response = await fetch(`${apiBaseUrl}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
