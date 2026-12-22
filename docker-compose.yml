@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   frontend:
     build:
@@ -7,8 +5,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://backend:8080
     depends_on:
       - backend
     networks:
@@ -23,7 +19,7 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=docker
       - FRONTEND_URL=http://frontend:3000
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
     networks:
       - student-hub-network
       
