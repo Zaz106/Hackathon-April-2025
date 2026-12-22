@@ -1,129 +1,41 @@
-﻿# Student Hub Application
+![Student Hub's campus map](.github/assets/banner.jpg)
 
-A simplified student portal for IIE MSA with a Next.js frontend and a Spring Boot backend.
+# Student Hub
 
-![Student Hub Screenshot](./image.png)
+A student portal for IIE MSA with a 3D campus map, study resources and an AI assistant that answers questions about campus life.
 
-## 🚀 What changed
+Built by a team of three at our April 2025 campus hackathon. **We came 2nd.**
 
-- Removed Tailwind CSS from the Next.js frontend.
-- Replaced Tailwind utilities with plain global CSS.
-- Removed duplicate frontend-only chat proxy route.
-- Fixed build-time course rendering by loading course data on the client.
-- Cleaned backend Maven configuration and removed unused Lombok setup.
-- Updated Docker Compose to use the backend API URL directly.
+![Searching for rooms on the 3D campus map](.github/assets/demo.webp)
 
-## ✨ Features
+## What it does
 
-- Dashboard overview
-- Campus map
-- Course listing
-- Student resources page
-- AI chat endpoint via backend
+- **3D campus map:** search for a room number and the camera takes you there. Built with Three.js.
+- **Campus Companion:** a chat assistant powered by Google Gemini, reached through the backend so the key never touches the browser.
+- **Resources:** modules, lecturers and study material in one place.
 
-## 🧩 Technology Stack
+The campus, modules and events are sample data made for the hackathon.
 
-- Frontend: Next.js, React, plain CSS
-- Backend: Spring Boot, Java
-- Containerization: Docker, Docker Compose
-- AI Integration: Google Gemini API
+## Built with
 
-## 📦 Prerequisites
+Next.js, React, Three.js and Chart.js on the front. Java 21 and Spring Boot behind it.
 
-- Docker Desktop
-- Node.js 18+ for frontend development
-- Java 21+ for backend development
-- Maven for backend build
-- Gemini API key for chat functionality
+## Run it
 
-## 🚀 Running the app
+With Docker:
 
-### Run full stack with Docker Compose
-
-1. From the project root:
-   ```bash
-   docker-compose up --build
-   ```
-2. Open the frontend at:
-   - http://localhost:3000
-3. Verify the backend health endpoint:
-   - http://localhost:8080/api/health
-
-### Run frontend locally
-
-1. Go to the frontend folder:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
-
-### Run backend locally
-
-1. Go to the backend folder:
-   ```bash
-   cd Backend
-   ```
-2. Build the backend:
-   ```bash
-   .\mvnw clean package -DskipTests
-   ```
-3. Run the backend:
-   ```bash
-   .\mvnw spring-boot:run
-   ```
-
-## 🌐 Environment variables
-
-- `GEMINI_API_KEY` — required for the backend chat endpoint
-- `NEXT_PUBLIC_API_URL` — frontend backend base URL for Docker Compose
-
-Example Docker Compose environment:
-
-```yaml
-services:
-  frontend:
-    environment:
-      - NEXT_PUBLIC_API_URL=http://backend:8080
-
-  backend:
-    environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
+```bash
+docker compose up --build
 ```
 
-## 📁 Project structure
+Or in two terminals, with Java 21, Maven and Node 20 or newer:
 
-```
-Hackathon Project/
-├── Backend/              # Java Spring Boot backend
-│   ├── Dockerfile
-│   ├── pom.xml
-│   └── src/
-├── frontend/             # Next.js frontend
-│   ├── Dockerfile
-│   ├── package.json
-│   └── src/
-├── docker-compose.yml
-└── README.md
+```bash
+cd Backend && mvn spring-boot:run
 ```
 
-## 📡 Backend API
+```bash
+cd frontend && npm install && npm run dev
+```
 
-- `GET /api/health`
-- `GET /api/student/dashboard`
-- `GET /api/student/classes`
-- `GET /api/student/assignments`
-- `GET /api/student/announcements`
-- `POST /api/chat`
-
-## 📝 Notes
-
-- The frontend no longer depends on Tailwind CSS.
-- The backend now builds cleanly with the current Maven configuration.
-- Chat integration requires a configured Gemini API key.
+Open [localhost:3000](http://localhost:3000). Everything except the chat works without a key. To turn the chat on, set `GEMINI_API_KEY` before starting the backend.
